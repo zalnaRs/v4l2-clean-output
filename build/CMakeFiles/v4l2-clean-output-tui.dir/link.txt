@@ -1,0 +1,1 @@
+/usr/bin/c++ -g -Wl,--dependency-file=CMakeFiles/v4l2-clean-output-tui.dir/link.d "CMakeFiles/v4l2-clean-output-tui.dir/src/tui.cpp.o" -o v4l2-clean-output-tui  -lcurses /usr/lib64/libform.so
