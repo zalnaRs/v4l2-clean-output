@@ -68,9 +68,9 @@ CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o: drm-lease/
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h \
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stdint.h
 
-CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.cpp \
+CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.cpp \
   drm-lease/drm-lease-v1-client-protocol.h \
-  /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.hpp \
+  /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -396,9 +396,9 @@ CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: /home/tothzcs/Dokum
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h \
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stdint.h
 
-CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/main.cpp \
-  /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.hpp \
-  /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.hpp \
+CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/main.cpp \
+  /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.hpp \
+  /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -684,8 +684,8 @@ CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: /home/tothzcs/Dokumentumok/tmp/
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stddef.h \
   /usr/lib/gcc/x86_64-redhat-linux/16/include/stdint.h
 
-CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o: /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.cpp \
-  /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.hpp \
+CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o: /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.cpp \
+  /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.hpp \
   /usr/include/alloca.h \
   /usr/include/asm-generic/bitsperlong.h \
   /usr/include/asm-generic/errno-base.h \
@@ -995,6 +995,8 @@ v4l2-clean-output: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/bits/types/sigval_t.h:
 
+/usr/include/bits/types/siginfo_t.h:
+
 /usr/include/bits/types/sigevent_t.h:
 
 /usr/include/bits/sigthread.h:
@@ -1013,7 +1015,9 @@ v4l2-clean-output: /lib64/ld-linux-x86-64.so.2 \
 
 /usr/include/bits/sigaction.h:
 
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.hpp:
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.hpp:
+
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/main.cpp:
 
 /usr/include/xf86drmMode.h:
 
@@ -1121,6 +1125,16 @@ CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o:
 
 /usr/include/bits/types/mbstate_t.h:
 
+/usr/include/bits/types/__mbstate_t.h:
+
+/usr/include/linux/const.h:
+
+/usr/include/bits/stdio_lim.h:
+
+CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o:
+
+/usr/include/bits/types/__locale_t.h:
+
 /usr/include/c++/16/string_view:
 
 /usr/include/bits/types/__fpos64_t.h:
@@ -1138,6 +1152,8 @@ CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o:
 /usr/include/bits/types/time_t.h:
 
 /usr/include/c++/16/bits/localefwd.h:
+
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.cpp:
 
 /usr/include/c++/16/bits/shared_ptr_atomic.h:
 
@@ -1205,11 +1221,7 @@ CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o:
 
 /usr/include/asm/sockios.h:
 
-/usr/include/bits/types/__mbstate_t.h:
-
-/usr/include/linux/const.h:
-
-/usr/include/bits/stdio_lim.h:
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.hpp:
 
 /usr/include/bits/stat.h:
 
@@ -1254,16 +1266,6 @@ CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o:
 /usr/include/linux/ioctl.h:
 
 /usr/include/bits/fp-logb.h:
-
-/usr/include/bits/types/siginfo_t.h:
-
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.hpp:
-
-/usr/include/c++/16/bits/nested_exception.h:
-
-CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o:
-
-/usr/include/bits/types/__locale_t.h:
 
 /usr/include/bits/wctype-wchar.h:
 
@@ -1495,8 +1497,6 @@ drm-lease/drm-lease-v1-client-protocol.h:
 
 /usr/include/bits/types/struct_tm.h:
 
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/main.cpp:
-
 /usr/include/c++/16/backward/binders.h:
 
 /usr/include/linux/falloc.h:
@@ -1539,8 +1539,6 @@ drm-lease/drm-lease-v1-client-protocol.h:
 
 /usr/include/c++/16/tr1/gamma.tcc:
 
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.cpp:
-
 /usr/include/c++/16/bits/erase_if.h:
 
 /usr/include/c++/16/bits/hash_bytes.h:
@@ -1581,7 +1579,7 @@ drm-lease/drm-lease-v1-client-protocol.h:
 
 /usr/include/c++/16/bits/move.h:
 
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.cpp:
+/usr/include/c++/16/bits/nested_exception.h:
 
 /usr/include/c++/16/bits/new_allocator.h:
 
@@ -1592,6 +1590,8 @@ drm-lease/drm-lease-v1-client-protocol.h:
 /usr/include/c++/16/bits/postypes.h:
 
 /usr/include/c++/16/bits/range_access.h:
+
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.cpp:
 
 /usr/include/c++/16/bits/ranges_algo.h:
 

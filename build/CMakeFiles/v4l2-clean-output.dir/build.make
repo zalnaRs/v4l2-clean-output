@@ -53,10 +53,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output
+CMAKE_SOURCE_DIR = /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build
+CMAKE_BINARY_DIR = /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build
 
 # Include any dependencies generated for this target.
 include CMakeFiles/v4l2-clean-output.dir/depend.make
@@ -70,9 +70,9 @@ include CMakeFiles/v4l2-clean-output.dir/progress.make
 include CMakeFiles/v4l2-clean-output.dir/flags.make
 
 drm-lease/drm-lease-v1-client-protocol.h: //usr/share/wayland-protocols/staging/drm-lease/drm-lease-v1.xml
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating drm-lease/drm-lease-v1-client-protocol.h, drm-lease/drm-lease-v1-protocol.c"
-	/usr/bin/wayland-scanner client-header //usr/share/wayland-protocols/staging/drm-lease/drm-lease-v1.xml /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease/drm-lease-v1-client-protocol.h
-	/usr/bin/wayland-scanner private-code //usr/share/wayland-protocols/staging/drm-lease/drm-lease-v1.xml /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --blue --bold --progress-dir=/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_1) "Generating drm-lease/drm-lease-v1-client-protocol.h, drm-lease/drm-lease-v1-protocol.c"
+	/usr/bin/wayland-scanner client-header //usr/share/wayland-protocols/staging/drm-lease/drm-lease-v1.xml /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease/drm-lease-v1-client-protocol.h
+	/usr/bin/wayland-scanner private-code //usr/share/wayland-protocols/staging/drm-lease/drm-lease-v1.xml /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c
 
 drm-lease/drm-lease-v1-protocol.c: drm-lease/drm-lease-v1-client-protocol.h
 	@$(CMAKE_COMMAND) -E touch_nocreate drm-lease/drm-lease-v1-protocol.c
@@ -81,60 +81,60 @@ CMakeFiles/v4l2-clean-output.dir/codegen:
 .PHONY : CMakeFiles/v4l2-clean-output.dir/codegen
 
 CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: CMakeFiles/v4l2-clean-output.dir/flags.make
-CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/main.cpp
+CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/main.cpp
 CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o: CMakeFiles/v4l2-clean-output.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o -MF CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o.d -o CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o -c /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/main.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_2) "Building CXX object CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o -MF CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o.d -o CMakeFiles/v4l2-clean-output.dir/src/main.cpp.o -c /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/main.cpp
 
 CMakeFiles/v4l2-clean-output.dir/src/main.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/v4l2-clean-output.dir/src/main.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/main.cpp > CMakeFiles/v4l2-clean-output.dir/src/main.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/main.cpp > CMakeFiles/v4l2-clean-output.dir/src/main.cpp.i
 
 CMakeFiles/v4l2-clean-output.dir/src/main.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/v4l2-clean-output.dir/src/main.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/main.cpp -o CMakeFiles/v4l2-clean-output.dir/src/main.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/main.cpp -o CMakeFiles/v4l2-clean-output.dir/src/main.cpp.s
 
 CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o: CMakeFiles/v4l2-clean-output.dir/flags.make
-CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o: /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.cpp
+CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o: /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.cpp
 CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o: CMakeFiles/v4l2-clean-output.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o -MF CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o.d -o CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o -c /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_3) "Building CXX object CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o -MF CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o.d -o CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.o -c /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.cpp
 
 CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.cpp > CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.cpp > CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.i
 
 CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/v4l2-capture.cpp -o CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/v4l2-capture.cpp -o CMakeFiles/v4l2-clean-output.dir/src/v4l2-capture.cpp.s
 
 CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: CMakeFiles/v4l2-clean-output.dir/flags.make
-CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.cpp
+CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.cpp
 CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o: CMakeFiles/v4l2-clean-output.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o -MF CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o.d -o CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o -c /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.cpp
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_4) "Building CXX object CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o"
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o -MF CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o.d -o CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.o -c /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.cpp
 
 CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing CXX source to CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.i"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.cpp > CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.i
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.cpp > CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.i
 
 CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling CXX source to assembly CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.s"
-	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/drm-lease-output.cpp -o CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.s
+	/usr/bin/c++ $(CXX_DEFINES) $(CXX_INCLUDES) $(CXX_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/drm-lease-output.cpp -o CMakeFiles/v4l2-clean-output.dir/src/drm-lease-output.cpp.s
 
 CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o: CMakeFiles/v4l2-clean-output.dir/flags.make
 CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o: drm-lease/drm-lease-v1-protocol.c
 CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o: CMakeFiles/v4l2-clean-output.dir/compiler_depend.ts
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o -MF CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o.d -o CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o -c /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --progress-dir=/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_5) "Building C object CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o"
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -MD -MT CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o -MF CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o.d -o CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.o -c /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c
 
 CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.i: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Preprocessing C source to CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.i"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c > CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.i
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -E /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c > CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.i
 
 CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.s: cmake_force
 	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green "Compiling C source to assembly CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.s"
-	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c -o CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.s
+	/usr/bin/cc $(C_DEFINES) $(C_INCLUDES) $(C_FLAGS) -S /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease/drm-lease-v1-protocol.c -o CMakeFiles/v4l2-clean-output.dir/drm-lease/drm-lease-v1-protocol.c.s
 
 # Object files for target v4l2-clean-output
 v4l2__clean__output_OBJECTS = \
@@ -156,7 +156,7 @@ v4l2-clean-output: /usr/lib64/libwayland-client.so
 v4l2-clean-output: /usr/lib64/libm.so
 v4l2-clean-output: /usr/lib64/libdrm.so
 v4l2-clean-output: CMakeFiles/v4l2-clean-output.dir/link.txt
-	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable v4l2-clean-output"
+	@$(CMAKE_COMMAND) -E cmake_echo_color "--switch=$(COLOR)" --green --bold --progress-dir=/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles --progress-num=$(CMAKE_PROGRESS_6) "Linking CXX executable v4l2-clean-output"
 	$(CMAKE_COMMAND) -E cmake_link_script CMakeFiles/v4l2-clean-output.dir/link.txt --verbose=$(VERBOSE)
 
 # Rule to build all files generated by this target.
@@ -169,6 +169,6 @@ CMakeFiles/v4l2-clean-output.dir/clean:
 
 CMakeFiles/v4l2-clean-output.dir/depend: drm-lease/drm-lease-v1-client-protocol.h
 CMakeFiles/v4l2-clean-output.dir/depend: drm-lease/drm-lease-v1-protocol.c
-	cd /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/v4l2-clean-output.dir/DependInfo.cmake "--color=$(COLOR)" v4l2-clean-output
+	cd /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build && $(CMAKE_COMMAND) -E cmake_depends "Unix Makefiles" /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/v4l2-clean-output.dir/DependInfo.cmake "--color=$(COLOR)" v4l2-clean-output
 .PHONY : CMakeFiles/v4l2-clean-output.dir/depend
 

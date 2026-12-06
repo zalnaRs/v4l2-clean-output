@@ -10,6 +10,7 @@
 #include <cstring>
 #include <filesystem>
 #include <fcntl.h>
+#include <fstream>
 #include <iomanip>
 #include <iostream>
 #include <optional>
@@ -22,6 +23,8 @@
 #include <unistd.h>
 #include <utility>
 #include <vector>
+
+#include <nlohmann/json.hpp>
 
 namespace {
 struct LogicalMonitor {
@@ -65,6 +68,104 @@ struct Settings {
     std::vector<DetectedMonitor> detected_monitors;
 };
 
+// JSON serialization for LogicalMonitor
+void to_json(nlohmann::json &j, const LogicalMonitor &m) {
+    j = nlohmann::json{
+        {"connector", m.connector},
+        {"mode", m.mode},
+        {"primary", m.primary},
+        {"scale", m.scale},
+        {"transform", m.transform},
+        {"x", m.x},
+        {"y", m.y}
+    };
+}
+
+void from_json(const nlohmann::json &j, LogicalMonitor &m) {
+    j.at("connector").get_to(m.connector);
+    j.at("mode").get_to(m.mode);
+    j.at("primary").get_to(m.primary);
+    j.at("scale").get_to(m.scale);
+    j.at("transform").get_to(m.transform);
+    j.at("x").get_to(m.x);
+    j.at("y").get_to(m.y);
+}
+
+// JSON serialization for LeaseMonitor
+void to_json(nlohmann::json &j, const LeaseMonitor &m) {
+    j = nlohmann::json{
+        {"connector", m.connector},
+        {"width", m.width},
+        {"height", m.height},
+        {"refresh", m.refresh}
+    };
+}
+
+void from_json(const nlohmann::json &j, LeaseMonitor &m) {
+    j.at("connector").get_to(m.connector);
+    j.at("width").get_to(m.width);
+    j.at("height").get_to(m.height);
+    j.at("refresh").get_to(m.refresh);
+}
+
+// JSON serialization for CaptureLease
+void to_json(nlohmann::json &j, const CaptureLease &l) {
+    j = nlohmann::json{
+        {"target_monitor", l.target_monitor},
+        {"video", l.video},
+        {"connector", l.connector},
+        {"vsync", l.vsync}
+    };
+}
+
+void from_json(const nlohmann::json &j, CaptureLease &l) {
+    j.at("target_monitor").get_to(l.target_monitor);
+    j.at("video").get_to(l.video);
+    j.at("connector").get_to(l.connector);
+    j.at("vsync").get_to(l.vsync);
+}
+
+// JSON serialization for DetectedMonitor
+void to_json(nlohmann::json &j, const DetectedMonitor &m) {
+    j = nlohmann::json{
+        {"connector", m.connector},
+        {"description", m.description},
+        {"mode", m.mode},
+        {"modes", m.modes}
+    };
+}
+
+void from_json(const nlohmann::json &j, DetectedMonitor &m) {
+    j.at("connector").get_to(m.connector);
+    j.at("description").get_to(m.description);
+    j.at("mode").get_to(m.mode);
+    j.at("modes").get_to(m.modes);
+}
+
+// JSON serialization for Settings
+void to_json(nlohmann::json &j, const Settings &s) {
+    j = nlohmann::json{
+        {"gdctl", s.gdctl},
+        {"capture_path", s.capture_path},
+        {"default_vsync", s.default_vsync},
+        {"monitors", s.monitors},
+        {"lease_monitors", s.lease_monitors},
+        {"leases", s.leases},
+        {"detected_monitors", s.detected_monitors}
+    };
+}
+
+void from_json(const nlohmann::json &j, Settings &s) {
+    j.at("gdctl").get_to(s.gdctl);
+    j.at("capture_path").get_to(s.capture_path);
+    j.at("default_vsync").get_to(s.default_vsync);
+    j.at("monitors").get_to(s.monitors);
+    j.at("lease_monitors").get_to(s.lease_monitors);
+    j.at("leases").get_to(s.leases);
+    if (j.contains("detected_monitors"))
+        j.at("detected_monitors").get_to(s.detected_monitors);
+}
+
 struct CaptureProcess {
     pid_t pid{-1};
     int output_fd{-1};
@@ -86,7 +187,7 @@ struct EditableField {
     const std::string *mode_connector{nullptr};
 };
 
-enum class Page { Monitors, Captures, Settings };
+enum class Page { Monitors, Captures, Settings, Profiles };
 
 volatile std::sig_atomic_t interrupted = 0;
 
@@ -667,8 +768,8 @@ void DrawHeader(Page page, const Settings &settings, const std::string &status)
         return;
     }
     mvaddstr(0, 0, "V4L2 Clean Output - multi-monitor lease manager");
-    const std::array<std::string_view, 3> tabs{
-        " MONITORS ", " CAPTURE INPUTS ", " SETTINGS "};
+    const std::array<std::string_view, 4> tabs{
+        " MONITORS ", " CAPTURE INPUTS ", " SETTINGS ", " PROFILES "};
     int column = 0;
     for (size_t i = 0; i < tabs.size(); ++i) {
         if (static_cast<int>(page) == static_cast<int>(i))
@@ -687,8 +788,10 @@ void DrawHeader(Page page, const Settings &settings, const std::string &status)
         mvaddstr(3, 0, "m add logical   l add lease / move logical to lease   e edit   d remove   g apply");
     else if (page == Page::Captures)
         mvaddstr(2, 0, "a add input   e edit input/target   d remove   r start all   s stop all");
-    else
+    else if (page == Page::Settings)
         mvaddstr(2, 0, "e edit selected global setting   Tab: next tab");
+    else
+        mvaddstr(2, 0, "n new profile   o load   x delete   Enter load   Tab: next tab");
     mvaddstr(LINES - 3, 0, "Up/Down: select   Tab: switch tab   q: quit");
     if (!status.empty()) {
         move(LINES - 1, 0);
@@ -797,6 +900,9 @@ void DrawSettings(const Settings &settings, size_t selected)
     }
 }
 
+std::vector<std::string> ListProfiles();
+void DrawProfiles(const std::vector<std::string> &profiles, size_t selected);
+
 void Draw(Page page, const Settings &settings,
           const std::vector<CaptureProcess> &processes, size_t selected, size_t top,
           const std::string &status)
@@ -807,8 +913,10 @@ void Draw(Page page, const Settings &settings,
             DrawMonitors(settings, selected, top);
         else if (page == Page::Captures)
             DrawCaptures(settings, processes, selected, top);
-        else
+        else if (page == Page::Settings)
             DrawSettings(settings, selected);
+        else
+            DrawProfiles(ListProfiles(), selected);
     }
     refresh();
 }
@@ -1162,6 +1270,176 @@ std::string DefaultDrmConnector(const Settings &settings)
     return "connector:new";
 }
 
+std::filesystem::path ProfileDirectory()
+{
+    std::error_code error;
+    const auto executable = std::filesystem::read_symlink("/proc/self/exe", error);
+    if (!error) {
+        return executable.parent_path() / "profiles";
+    }
+    return std::filesystem::path("profiles");
+}
+
+void EnsureProfileDirectory()
+{
+    std::error_code error;
+    std::filesystem::create_directories(ProfileDirectory(), error);
+}
+
+std::string ProfilePath(const std::string &name)
+{
+    return (ProfileDirectory() / (name + ".json")).string();
+}
+
+std::vector<std::string> ListProfiles()
+{
+    std::vector<std::string> profiles;
+    std::error_code error;
+    for (const auto &entry : std::filesystem::directory_iterator(ProfileDirectory(), error)) {
+        if (!error && entry.is_regular_file() && entry.path().extension() == ".json") {
+            profiles.push_back(entry.path().stem().string());
+        }
+    }
+    std::sort(profiles.begin(), profiles.end());
+    return profiles;
+}
+
+bool SaveProfile(const Settings &settings, const std::string &name, std::string &status)
+{
+    EnsureProfileDirectory();
+    const auto path = ProfilePath(name);
+    try {
+        nlohmann::json j = settings;
+        std::ofstream file(path);
+        if (!file) {
+            status = "Failed to open profile file for writing: " + path;
+            return false;
+        }
+        file << j.dump(4);
+        status = "Profile '" + name + "' saved.";
+        return true;
+    } catch (const std::exception &e) {
+        status = "Failed to save profile: " + std::string(e.what());
+        return false;
+    }
+}
+
+bool LoadProfile(Settings &settings, const std::string &name, std::string &status)
+{
+    const auto path = ProfilePath(name);
+    if (!std::filesystem::exists(path)) {
+        status = "Profile '" + name + "' does not exist.";
+        return false;
+    }
+    try {
+        std::ifstream file(path);
+        if (!file) {
+            status = "Failed to open profile file for reading: " + path;
+            return false;
+        }
+        nlohmann::json j;
+        file >> j;
+        j.get_to(settings);
+        status = "Profile '" + name + "' loaded.";
+        return true;
+    } catch (const std::exception &e) {
+        status = "Failed to load profile: " + std::string(e.what());
+        return false;
+    }
+}
+
+bool DeleteProfile(const std::string &name, std::string &status)
+{
+    const auto path = ProfilePath(name);
+    if (!std::filesystem::exists(path)) {
+        status = "Profile '" + name + "' does not exist.";
+        return false;
+    }
+    std::error_code error;
+    if (!std::filesystem::remove(path, error)) {
+        status = "Failed to delete profile: " + error.message();
+        return false;
+    }
+    status = "Profile '" + name + "' deleted.";
+    return true;
+}
+
+std::optional<std::string> ChooseProfile(const std::vector<std::string> &profiles,
+                                         const std::string &title, bool allow_new)
+{
+    if (profiles.empty() && !allow_new) {
+        mvaddstr(LINES - 2, 0, "No saved profiles. Press 'n' to create one.");
+        refresh();
+        getch();
+        return std::nullopt;
+    }
+
+    std::vector<std::string> choices = profiles;
+    if (allow_new)
+        choices.emplace_back("(create new profile...)");
+
+    size_t selected = 0;
+    while (true) {
+        erase();
+        mvaddnstr(0, 0, title.c_str(), COLS - 1);
+        mvaddstr(1, 0, "Enter: select   n: new profile   d: delete   Esc: cancel");
+        const size_t visible = static_cast<size_t>(std::max(1, LINES - 6));
+        size_t top = selected >= visible ? selected - visible + 1 : 0;
+        for (size_t i = top; i < choices.size() && i < top + visible; ++i) {
+            std::string label = choices[i];
+            if (i == selected)
+                attron(A_REVERSE);
+            mvaddnstr(3 + static_cast<int>(i - top), 2, label.c_str(),
+                      std::max(0, COLS - 4));
+            if (i == selected)
+                attroff(A_REVERSE);
+        }
+        refresh();
+        const int key = getch();
+        if (key == KEY_UP)
+            selected = selected == 0 ? choices.size() - 1 : selected - 1;
+        else if (key == KEY_DOWN)
+            selected = (selected + 1) % choices.size();
+        else if (key == '\n' || key == KEY_ENTER) {
+            if (choices[selected] == "(create new profile...)") {
+                const auto name = PromptText("New profile name: ");
+                if (name && !name->empty())
+                    return name;
+            } else {
+                return choices[selected];
+            }
+        } else if (key == 'n' && allow_new) {
+            const auto name = PromptText("New profile name: ");
+            if (name && !name->empty())
+                return name;
+        } else if (key == 'd' && !profiles.empty() && selected < profiles.size()) {
+            const auto confirm = PromptText("Delete '" + profiles[selected] + "'? (y/N): ");
+            if (confirm && (*confirm == "y" || *confirm == "Y")) {
+                std::string status;
+                if (DeleteProfile(profiles[selected], status)) {
+                    // Refresh the list
+                    return ChooseProfile(ListProfiles(), title, allow_new);
+                }
+            }
+        } else if (key == 27 || key == 'q') {
+            return std::nullopt;
+        }
+    }
+}
+
+void DrawProfiles(const std::vector<std::string> &profiles, size_t selected)
+{
+    mvaddstr(4, 0, "SAVED PROFILES");
+    const int available = std::max(0, LINES - 10);
+    for (size_t i = 0; i < profiles.size() &&
+                       i < static_cast<size_t>(available); ++i) {
+        std::string label = profiles[i];
+        DrawLine(5 + static_cast<int>(i), label, i == selected);
+    }
+    if (profiles.empty())
+        mvaddstr(5, 2, "(no saved profiles - press 'n' to create)");
+}
+
 void AddMonitor(Settings &settings, std::string &status)
 {
     std::set<std::string> excluded;
@@ -1501,11 +1779,14 @@ int main(int, char **argv)
         UpdateProcesses(processes);
         const size_t logical_count = settings.monitors.size();
         const size_t monitor_count = logical_count + settings.lease_monitors.size();
+        const size_t profile_count = ListProfiles().size();
         const size_t count = page == Page::Monitors
                                  ? monitor_count
                              : page == Page::Captures
                                  ? settings.leases.size()
-                                 : 3;
+                             : page == Page::Settings
+                                 ? 3
+                                 : profile_count;
         if (count == 0)
             selected = 0;
         else if (selected >= count)
@@ -1552,7 +1833,8 @@ int main(int, char **argv)
         case '\t':
             page = page == Page::Monitors
                        ? Page::Captures
-                   : page == Page::Captures ? Page::Settings : Page::Monitors;
+                   : page == Page::Captures ? Page::Settings
+                   : page == Page::Settings ? Page::Profiles : Page::Monitors;
             selected = 0;
             top = 0;
             break;
@@ -1605,6 +1887,42 @@ int main(int, char **argv)
                 selected = settings.leases.size() - 1;
                 status.clear();
                 top = 0;
+            }
+            break;
+        case 'n':
+            if (page == Page::Profiles && !AnyRunning(processes)) {
+                const auto name = PromptText("New profile name: ");
+                if (name && !name->empty()) {
+                    if (SaveProfile(settings, *name, status)) {
+                        selected = ListProfiles().size() - 1;
+                    }
+                }
+            }
+            break;
+        case 'o':
+            if (page == Page::Profiles && !AnyRunning(processes)) {
+                const auto profiles = ListProfiles();
+                if (!profiles.empty() && selected < profiles.size()) {
+                    if (LoadProfile(settings, profiles[selected], status)) {
+                        // Refresh monitors after loading profile
+                        RefreshMonitors(settings, false, status);
+                        ClearProcesses(processes);
+                    }
+                }
+            }
+            break;
+        case 'x':
+            if (page == Page::Profiles && !AnyRunning(processes)) {
+                const auto profiles = ListProfiles();
+                if (!profiles.empty() && selected < profiles.size()) {
+                    const auto confirm = PromptText("Delete '" + profiles[selected] + "'? (y/N): ");
+                    if (confirm && (*confirm == "y" || *confirm == "Y")) {
+                        if (DeleteProfile(profiles[selected], status)) {
+                            if (selected >= ListProfiles().size() && selected > 0)
+                                --selected;
+                        }
+                    }
+                }
             }
             break;
         case 'e':
@@ -1664,6 +1982,14 @@ int main(int, char **argv)
                            settings.detected_monitors, settings.lease_monitors,
                            excluded, status);
                 ClearProcesses(processes);
+            } else if (page == Page::Profiles) {
+                const auto profiles = ListProfiles();
+                if (!profiles.empty() && selected < profiles.size()) {
+                    if (LoadProfile(settings, profiles[selected], status)) {
+                        RefreshMonitors(settings, false, status);
+                        ClearProcesses(processes);
+                    }
+                }
             }
             break;
         case 'd':

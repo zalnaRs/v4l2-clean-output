@@ -15,6 +15,7 @@ pkg_check_modules(LIBDRM REQUIRED IMPORTED_TARGET libdrm)
 pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols)
 find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
 find_package(Curses REQUIRED)
+find_package(nlohmann_json REQUIRED)
 
 pkg_get_variable(WAYLAND_PROTOCOLS_DATADIR wayland-protocols pkgdatadir)
 set(DRM_LEASE_XML "${WAYLAND_PROTOCOLS_DATADIR}/staging/drm-lease/drm-lease-v1.xml")
@@ -58,6 +59,7 @@ target_include_directories(v4l2-clean-output-tui PRIVATE
 )
 target_link_libraries(v4l2-clean-output-tui PRIVATE
     ${CURSES_LIBRARIES}
+    nlohmann_json::nlohmann_json
 )
 target_compile_options(v4l2-clean-output-tui PRIVATE
     -Wall -Wextra -Wpedantic

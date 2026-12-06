@@ -5,13 +5,13 @@
 # compile CXX with /usr/bin/c++
 C_DEFINES = 
 
-C_INCLUDES = -I/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease -isystem /usr/include/libdrm
+C_INCLUDES = -I/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease -isystem /usr/include/libdrm
 
-C_FLAGS = -g -Wall -Wextra -Wpedantic
+C_FLAGS = -O3 -DNDEBUG -Wall -Wextra -Wpedantic
 
 CXX_DEFINES = 
 
-CXX_INCLUDES = -I/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/drm-lease -isystem /usr/include/libdrm
+CXX_INCLUDES = -I/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/drm-lease -isystem /usr/include/libdrm
 
-CXX_FLAGS = -g -std=c++20 -Wall -Wextra -Wpedantic
+CXX_FLAGS = -O3 -DNDEBUG -std=c++20 -Wall -Wextra -Wpedantic
 

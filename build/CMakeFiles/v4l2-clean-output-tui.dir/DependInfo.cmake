@@ -8,7 +8,7 @@ set(CMAKE_DEPENDS_LANGUAGES
 
 # The set of dependency files which are needed:
 set(CMAKE_DEPENDS_DEPENDENCY_FILES
-  "/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/src/tui.cpp" "CMakeFiles/v4l2-clean-output-tui.dir/src/tui.cpp.o" "gcc" "CMakeFiles/v4l2-clean-output-tui.dir/src/tui.cpp.o.d"
+  "/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/src/tui.cpp" "CMakeFiles/v4l2-clean-output-tui.dir/src/tui.cpp.o" "gcc" "CMakeFiles/v4l2-clean-output-tui.dir/src/tui.cpp.o.d"
   "" "v4l2-clean-output-tui" "gcc" "CMakeFiles/v4l2-clean-output-tui.dir/link.d"
   )
 

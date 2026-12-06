@@ -1,8 +1,8 @@
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/v4l2-clean-output.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/v4l2-clean-output-tui.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/edit_cache.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/rebuild_cache.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/list_install_components.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/install.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/install/local.dir
-/home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles/install/strip.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/v4l2-clean-output.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/v4l2-clean-output-tui.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/edit_cache.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/rebuild_cache.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/list_install_components.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/install.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/install/local.dir
+/home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles/install/strip.dir

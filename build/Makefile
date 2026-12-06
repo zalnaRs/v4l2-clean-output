@@ -57,10 +57,10 @@ RM = /usr/bin/cmake -E rm -f
 EQUALS = =
 
 # The top-level source directory on which CMake was run.
-CMAKE_SOURCE_DIR = /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output
+CMAKE_SOURCE_DIR = /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output
 
 # The top-level build directory on which CMake was run.
-CMAKE_BINARY_DIR = /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build
+CMAKE_BINARY_DIR = /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build
 
 #=============================================================================
 # Targets provided globally by CMake.
@@ -132,9 +132,9 @@ install/strip/fast: preinstall/fast
 
 # The main all target
 all: cmake_check_build_system
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build//CMakeFiles/progress.marks
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build//CMakeFiles/progress.marks
 	$(MAKE) $(MAKESILENT) -f CMakeFiles/Makefile2 all
-	$(CMAKE_COMMAND) -E cmake_progress_start /home/tothzcs/Dokumentumok/tmp/aaa/v4l2-clean-output/build/CMakeFiles 0
+	$(CMAKE_COMMAND) -E cmake_progress_start /home/tothzcs/Dokumentumok/tmp/v4l2-clean-output/build/CMakeFiles 0
 .PHONY : all
 
 # The main clean target
