@@ -1,0 +1,32 @@
+[package]
+name = "v4l2-clean-output"
+version = "1.0.0"
+edition = "2021"
+
+[dependencies]
+drm = "0.15"
+libc = "0.2"
+ncurses = "6"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+v4l = "0.14"
+wayland-client = "0.31"
+wayland-protocols = { version = "0.32", features = ["client", "staging"] }
+
+[[bin]]
+name = "v4l2-clean-output"
+path = "src/main.rs"
+
+[[bin]]
+name = "v4l2-clean-output-tui"
+path = "src/tui.rs"
+
+[profile.release]
+opt-level = 3
+lto = true
+codegen-units = 1
+panic = "abort"
+strip = "symbols"
+debug = false
+incremental = false
+

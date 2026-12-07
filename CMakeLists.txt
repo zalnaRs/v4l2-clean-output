@@ -1,71 +1,59 @@
 cmake_minimum_required(VERSION 3.16)
-project(v4l2-clean-output VERSION 1.0.0 LANGUAGES C CXX)
+project(v4l2-clean-output LANGUAGES NONE)
 
 if(WIN32)
     message(FATAL_ERROR "v4l2-clean-output requires Linux V4L2 and Wayland DRM leasing.")
 endif()
 
-set(CMAKE_CXX_STANDARD 20)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
-set(CMAKE_CXX_EXTENSIONS OFF)
+find_program(CARGO_EXECUTABLE cargo REQUIRED)
 
-find_package(PkgConfig REQUIRED)
-pkg_check_modules(WAYLAND REQUIRED IMPORTED_TARGET wayland-client)
-pkg_check_modules(LIBDRM REQUIRED IMPORTED_TARGET libdrm)
-pkg_check_modules(WAYLAND_PROTOCOLS REQUIRED wayland-protocols)
-find_program(WAYLAND_SCANNER wayland-scanner REQUIRED)
-find_package(Curses REQUIRED)
-find_package(nlohmann_json REQUIRED)
-
-pkg_get_variable(WAYLAND_PROTOCOLS_DATADIR wayland-protocols pkgdatadir)
-set(DRM_LEASE_XML "${WAYLAND_PROTOCOLS_DATADIR}/staging/drm-lease/drm-lease-v1.xml")
-if(NOT EXISTS "${DRM_LEASE_XML}")
-    message(FATAL_ERROR "Could not find staging/drm-lease/drm-lease-v1.xml")
+set(CARGO_TARGET_DIR "${CMAKE_CURRENT_BINARY_DIR}/cargo-target")
+set(CARGO_PROFILE debug)
+set(CARGO_BUILD_ARGS)
+if(CMAKE_BUILD_TYPE STREQUAL "Release")
+    set(CARGO_PROFILE release)
+    list(APPEND CARGO_BUILD_ARGS --release)
 endif()
 
-set(DRM_LEASE_GEN_DIR "${CMAKE_CURRENT_BINARY_DIR}/drm-lease")
-file(MAKE_DIRECTORY "${DRM_LEASE_GEN_DIR}")
+set(RUST_BINARIES
+    "${CMAKE_CURRENT_BINARY_DIR}/v4l2-clean-output"
+    "${CMAKE_CURRENT_BINARY_DIR}/v4l2-clean-output-tui"
+)
 add_custom_command(
-    OUTPUT "${DRM_LEASE_GEN_DIR}/drm-lease-v1-client-protocol.h"
-           "${DRM_LEASE_GEN_DIR}/drm-lease-v1-protocol.c"
-    COMMAND "${WAYLAND_SCANNER}" client-header "${DRM_LEASE_XML}"
-            "${DRM_LEASE_GEN_DIR}/drm-lease-v1-client-protocol.h"
-    COMMAND "${WAYLAND_SCANNER}" private-code "${DRM_LEASE_XML}"
-            "${DRM_LEASE_GEN_DIR}/drm-lease-v1-protocol.c"
-    DEPENDS "${DRM_LEASE_XML}"
+    OUTPUT ${RUST_BINARIES}
+    COMMAND "${CMAKE_COMMAND}" -E env "CARGO_TARGET_DIR=${CARGO_TARGET_DIR}"
+            "${CARGO_EXECUTABLE}" build --manifest-path "${CMAKE_CURRENT_SOURCE_DIR}/Cargo.toml"
+            --bins ${CARGO_BUILD_ARGS}
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${CARGO_TARGET_DIR}/${CARGO_PROFILE}/v4l2-clean-output"
+            "${CMAKE_CURRENT_BINARY_DIR}/v4l2-clean-output"
+    COMMAND "${CMAKE_COMMAND}" -E copy_if_different
+            "${CARGO_TARGET_DIR}/${CARGO_PROFILE}/v4l2-clean-output-tui"
+            "${CMAKE_CURRENT_BINARY_DIR}/v4l2-clean-output-tui"
+    DEPENDS
+        Cargo.toml
+        Cargo.lock
+        src/main.rs
+        src/capture.rs
+        src/display.rs
+        src/tui.rs
+    WORKING_DIRECTORY "${CMAKE_CURRENT_SOURCE_DIR}"
     VERBATIM
 )
+add_custom_target(rust-binaries ALL DEPENDS ${RUST_BINARIES})
+install(FILES ${RUST_BINARIES} DESTINATION bin)
 
-add_executable(v4l2-clean-output
-    src/main.cpp
-    src/v4l2-capture.cpp
-    src/drm-lease-output.cpp
-    "${DRM_LEASE_GEN_DIR}/drm-lease-v1-protocol.c"
-)
-target_include_directories(v4l2-clean-output PRIVATE
-    "${DRM_LEASE_GEN_DIR}"
-)
-target_link_libraries(v4l2-clean-output PRIVATE
-    PkgConfig::WAYLAND
-    PkgConfig::LIBDRM
-)
-target_compile_options(v4l2-clean-output PRIVATE
-    -Wall -Wextra -Wpedantic
-)
+option(BUILD_RAYLIB_GUI "Build the unchanged Raylib GUI" OFF)
+if(BUILD_RAYLIB_GUI)
+    enable_language(CXX)
+    set(CMAKE_CXX_STANDARD 20)
+    set(CMAKE_CXX_STANDARD_REQUIRED ON)
+    set(CMAKE_CXX_EXTENSIONS OFF)
+    find_package(PkgConfig REQUIRED)
+    pkg_check_modules(RAYLIB REQUIRED IMPORTED_TARGET raylib)
 
-add_executable(v4l2-clean-output-tui src/tui.cpp)
-target_include_directories(v4l2-clean-output-tui PRIVATE
-    ${CURSES_INCLUDE_DIRS}
-)
-target_link_libraries(v4l2-clean-output-tui PRIVATE
-    ${CURSES_LIBRARIES}
-    nlohmann_json::nlohmann_json
-)
-target_compile_options(v4l2-clean-output-tui PRIVATE
-    -Wall -Wextra -Wpedantic
-)
-
-include(GNUInstallDirs)
-install(TARGETS v4l2-clean-output v4l2-clean-output-tui
-    RUNTIME DESTINATION "${CMAKE_INSTALL_BINDIR}"
-)
+    add_executable(v4l2-clean-output-raylib src/v4l2-clean-output-raylib.cpp)
+    target_link_libraries(v4l2-clean-output-raylib PRIVATE PkgConfig::RAYLIB)
+    target_compile_options(v4l2-clean-output-raylib PRIVATE -Wall -Wextra -Wpedantic)
+    install(TARGETS v4l2-clean-output-raylib RUNTIME DESTINATION bin)
+endif()

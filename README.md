@@ -1,51 +1,61 @@
 # V4L2 Clean Output
 
-`v4l2-clean-output` is a standalone Linux command-line application. It captures
-frames from a V4L2 device and displays them on a monitor leased through the
-Wayland `wp_drm_lease_device_v1` protocol. It does not load OBS, link to libobs,
-or read the OBS framebuffer.
+`v4l2-clean-output` captures frames from a V4L2 device and displays them on a
+monitor leased through the Wayland `wp_drm_lease_device_v1` protocol. The
+capture pipeline, Wayland/DRM output, command-line app, and terminal manager
+are implemented in Rust. The separate Raylib GUI remains unchanged.
 
 The output resolution and refresh rate are independently selectable. Vsync is
 enabled by default and uses DRM page flips; `--no-vsync` requests asynchronous
 page flips, which require support from the DRM driver.
 
+The capture mode is independent of the output mode; frames are bilinearly
+scaled when their dimensions differ. Supported single-planar formats are
+YUYV, UYVY, NV12, YUV420, YVU420, RGB24, and BGR24. Frames are converted to
+the DRM scanout format on the CPU.
+
 ## Requirements
 
 - Linux with a Wayland compositor that advertises the DRM lease protocol.
 - A V4L2 video capture device, accessible to the current user.
-- CMake, a C++20 compiler, `wayland-client`, `libdrm`,
-  `wayland-protocols`, `wayland-scanner`, and ncurses.
-
-The V4L2 capture mode is independent of the output mode; frames are bilinearly
-scaled when their dimensions differ. Supported single-planar formats are YUYV,
-UYVY, NV12, YUV420, YVU420, RGB24, and BGR24. Frames are converted to the DRM
-scanout format on the CPU.
+- Rust and Cargo, `pkg-config`, Wayland client development files, and
+  `libclang` (required by the V4L2 bindings during compilation).
+- ncurses development files for the terminal interface.
 
 ## Build
+
+```sh
+cargo build --release --bins
+```
+
+Or use CMake as a wrapper around Cargo:
 
 ```sh
 cmake -S . -B build -DCMAKE_BUILD_TYPE=Release
 cmake --build build
 ```
 
+To also build the unchanged Raylib GUI, install Raylib and configure with
+`-DBUILD_RAYLIB_GUI=ON`.
+
 ## Run
 
 List display connectors offered by the compositor:
 
 ```sh
-./build/v4l2-clean-output --list-connectors
+./target/release/v4l2-clean-output --list-connectors
 ```
 
-Start the capture using the connector's preferred resolution and refresh:
+Start capture using the connector's preferred resolution and refresh:
 
 ```sh
-./build/v4l2-clean-output --video /dev/video0
+./target/release/v4l2-clean-output --video /dev/video0
 ```
 
 Choose a connector, output mode, and vsync explicitly:
 
 ```sh
-./build/v4l2-clean-output \
+./target/release/v4l2-clean-output \
   --video /dev/video0 \
   --connector connector:42 \
   --width 1920 --height 1080 --refresh 60 \
@@ -61,30 +71,17 @@ Run the ncurses interface to configure multiple logical monitors and capture
 leases:
 
 ```sh
-./build/v4l2-clean-output-tui
+./target/release/v4l2-clean-output-tui
 ```
 
-The UI queries `gdctl show` and `gdctl show --modes` at startup to load
-connected monitors, available modes, and the existing logical layout. Press
-**u** on the Monitors tab to refresh the inventory and modes. The active tab is
-highlighted in the tab bar. **Tab** cycles through **Monitors**, **Capture
-Inputs**, and **Settings**.
-
-The Monitors tab shows logical monitors and leased monitors in separate lists
-on the same page. **m** adds a detected logical monitor; **l** moves the
-selected logical monitor to the lease list or adds another detected lease
-monitor. **e** edits the selected monitor and **d** removes it. Logical monitor
-mode selection offers modes queried from `gdctl show --modes`, plus a custom
-mode entry. Leased monitor output width, height, and refresh are edited on this
-same page. Press **g** to apply the complete display layout.
+The UI queries `gdctl show` and `gdctl show --modes` at startup. On the
+Monitors tab, **u** refreshes detected monitors and modes, **m** adds a logical
+monitor, and **l** adds a leased monitor or moves a logical monitor to the
+lease list. **e** edits a selected monitor, **d** removes it, and **g** applies
+the display layout.
 
 On the Capture Inputs tab, **a** adds a capture, **e** edits it, and **d**
-removes it. Set **Lease monitor output** to choose which leased display
-receives the input, and **V4L2 video device** to choose the source (for example,
-`/dev/video0`). The capture uses the output dimensions and refresh configured
-for that display. **r** starts the configured captures concurrently and **s**
-stops them all; each row shows process status and latest output.
-
-The Settings tab contains the `gdctl` and `v4l2-clean-output` executable paths
-and the default vsync setting for newly added captures. Press **e** to edit a
-setting and **q** to quit.
+removes it. **r** starts configured captures concurrently and **s** stops
+them; rows show process status and recent output. The Settings tab edits the
+`gdctl` and `v4l2-clean-output` paths and default vsync. The Profiles tab saves,
+loads, and deletes JSON profiles. **Tab** cycles between tabs; **q** quits.
